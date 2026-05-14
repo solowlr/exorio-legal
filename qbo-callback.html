@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exorio MCP — OAuth Callback</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 480px; margin: 4rem auto; padding: 0 1rem; color: #333; }
+  code { background: #f4f4f4; padding: 0.1rem 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Authorization received</h1>
+<p>Forwarding to local OAuth handler at <code>http://localhost:8000/callback</code> ...</p>
+<p>If you are not redirected automatically, the local Exorio MCP auth server is not running.</p>
+<script>
+  // Forward the entire query string to the local OAuth handler.
+  // The MCP's auth server runs on localhost:8000 and completes the token exchange.
+  window.location.href = "http://localhost:8000/callback" + window.location.search;
+</script>
+</body>
+</html>
